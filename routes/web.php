@@ -58,13 +58,13 @@ Route::view('/pengaturan', 'pengaturan')->name('pengaturan');
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-    // CRUD (diselaraskan dari branch masing-masing anggota)
+    // CRUD Modul Admin (Controller)
     Route::resource('campaign', CampaignController::class);
     Route::resource('cerita', StoryController::class);
     Route::resource('user', UserController::class);
     Route::resource('donasi', TransactionController::class)->except(['create', 'store']);
 
-    // Halaman statis admin yang belum punya controller/CRUD
+    // Halaman Statis Admin
     Route::view('/donatur', 'admin.donatur')->name('donatur');
     Route::view('/laporan', 'admin.laporan')->name('laporan');
     Route::view('/pengaturan', 'admin.pengaturan')->name('pengaturan');
