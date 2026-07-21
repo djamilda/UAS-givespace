@@ -1,8 +1,39 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+
+/*
+|--------------------------------------------------------------------------
+| AUTH USER
+|--------------------------------------------------------------------------
+*/
+
+// Halaman Login
+Route::get('/', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/login', [AuthController::class, 'showLogin']);
+Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+
+// Halaman Register
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+
+// Logout
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+
+/*
+|--------------------------------------------------------------------------
+| AUTH ADMIN
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
+Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login.store');
+
 
 /*
 |--------------------------------------------------------------------------
@@ -11,8 +42,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 */
 
 // Dashboard User
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-Route::get('/dashboard', [DashboardController::class, 'index']);
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
 // Halaman User
 Route::view('/campaign', 'campaign')->name('campaign');
@@ -33,17 +63,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     Route::view('/campaign', 'admin.campaign')->name('campaign');
-
     Route::view('/cerita', 'admin.cerita')->name('cerita');
-
     Route::view('/donasi', 'admin.donasi')->name('donasi');
-
     Route::view('/donatur', 'admin.donatur')->name('donatur');
-
     Route::view('/laporan', 'admin.laporan')->name('laporan');
-
     Route::view('/user', 'admin.user')->name('user');
-
     Route::view('/pengaturan', 'admin.pengaturan')->name('pengaturan');
 
 });

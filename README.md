@@ -1,59 +1,26 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Halaman Login - PeduliBerbagi (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Halaman login bertema platform donasi (mirip Kitabisa), palet warna coklat hangat/earthy — tidak mencolok, cocok untuk kesan terpercaya & hangat.
 
-## About Laravel
+## Isi folder
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```
+resources/views/auth/login.blade.php   -> halaman login utama
+routes/web.php                          -> contoh route (tinggal gabung ke routes/web.php kamu)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Cara pakai
 
-## Contributing
+1. Copy `resources/views/auth/login.blade.php` ke folder `resources/views/auth/` di project Laravel kamu (timpa file lama kalau sudah ada, misalnya dari Breeze).
+2. Pastikan ada route bernama `login` yang mengarah ke view ini (lihat contoh di `routes/web.php`). Kalau kamu pakai Laravel Breeze/Fortify, route ini biasanya sudah otomatis tersedia.
+3. Form sudah pakai `@csrf` dan `route('login')` untuk method POST, jadi tinggal disambungkan ke `AuthController` / logic login kamu.
+4. Tombol "Daftar sekarang" mengarah ke `route('register')` — sesuaikan/hapus kalau belum ada.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Catatan styling
 
-## Code of Conduct
+- Pakai Tailwind CSS via CDN (`cdn.tailwindcss.com`) supaya langsung bisa dibuka tanpa proses build. Kalau project kamu sudah setup Tailwind lewat Vite, kamu bisa hapus tag `<script src="https://cdn.tailwindcss.com">` dan pindahkan config warna di `tailwind.config.js` kamu, lalu load lewat `@vite`.
+- Font: **Fraunces** (judul/display) + **Inter** (body), diambil dari Google Fonts.
+- Palet warna: coklat kopi gelap (`coffee-800/900`), krem hangat (`coffee-50`), aksen terracotta (`clay`) dan hijau sage kecil untuk elemen "progress" — semua nuansa hangat, tidak neon/mencolok.
+- Layout split 2 kolom: kiri panel cerita + indikator progress donasi (elemen signature), kanan form login. Otomatis jadi 1 kolom di layar kecil (mobile-responsive).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-"# UAS_weblanjut" 
+Tinggal sesuaikan nama brand "PeduliBerbagi" dan copy teksnya sesuai nama platform kamu.
