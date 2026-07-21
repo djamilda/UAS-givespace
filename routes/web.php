@@ -10,12 +10,6 @@ use App\Http\Controllers\Admin\StoryController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\TransactionController;
 
-/*
-|--------------------------------------------------------------------------
-| AUTH USER
-|--------------------------------------------------------------------------
-*/
-// Halaman Login
 Route::get('/', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/login', [AuthController::class, 'showLogin']);
 Route::post('/login', [AuthController::class, 'login'])->name('login.store');
@@ -25,34 +19,17 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.st
 // Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-/*
-|--------------------------------------------------------------------------
-| AUTH ADMIN
-|--------------------------------------------------------------------------
-*/
 Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
 Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login.store');
 
-/*
-|--------------------------------------------------------------------------
-| USER
-|--------------------------------------------------------------------------
-*/
-// Dashboard User
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-// Halaman User
 Route::view('/campaign', 'campaign')->name('campaign');
 Route::view('/cerita', 'cerita')->name('cerita');
 Route::view('/donasi', 'donasi')->name('donasi');
 Route::view('/donatur', 'donatur')->name('donatur');
 Route::view('/pengaturan', 'pengaturan')->name('pengaturan');
 
-/*
-|--------------------------------------------------------------------------
-| ADMIN
-|--------------------------------------------------------------------------
-*/
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::resource('campaign', CampaignController::class);
